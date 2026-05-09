@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary">
+
+    <!-- HEADER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/bg_panel"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="12dp"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="CARDIO HRV" android:textColor="@color/text_bright"
+                android:textSize="16sp" android:textStyle="bold" android:fontFamily="monospace" android:letterSpacing="0.12"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="Remote Photoplethysmography" android:textColor="@color/text_dim" android:textSize="9sp"/>
+        </LinearLayout>
+
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical"
+            android:background="@drawable/badge_border" android:paddingHorizontal="10dp" android:paddingVertical="6dp">
+            <View android:id="@+id/statusDot" android:layout_width="8dp" android:layout_height="8dp" android:background="@drawable/dot_idle"/>
+            <TextView android:id="@+id/statusText" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="7dp" android:text="Ожидание" android:textColor="@color/text_dim"
+                android:textSize="10sp" android:fontFamily="monospace"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- BPM + HEART -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="8dp"
+        android:gravity="center_vertical">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="ЧАСТОТА ПУЛЬСА" android:textColor="@color/text_dim" android:textSize="9sp" android:letterSpacing="0.2"/>
+            <TextView android:id="@+id/tvBpm" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="—" android:textColor="@color/text_bright" android:textSize="80sp"
+                android:textStyle="bold" android:fontFamily="monospace" android:lineHeight="80dp"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="уд / мин" android:textColor="@color/text_dim" android:textSize="13sp"/>
+        </LinearLayout>
+
+        <ImageView android:id="@+id/ivHeart" android:layout_width="48dp" android:layout_height="48dp"
+            android:src="@drawable/ic_heart"/>
+    </LinearLayout>
+
+    <!-- CAMERA PREVIEW (small) -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="120dp"
+        android:marginHorizontal="20dp"
+        android:layout_marginBottom="4dp">
+
+        <androidx.camera.view.PreviewView
+            android:id="@+id/previewView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:scaleType="fillCenter"/>
+
+        <View android:id="@+id/viewfinderOverlay"
+            android:layout_width="60dp" android:layout_height="60dp"
+            android:layout_gravity="center"
+            android:background="@drawable/roi_circle"
+            android:visibility="gone"/>
+    </FrameLayout>
+
+    <!-- WAVEFORM -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="8dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="4dp">
+            <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:text="ПУЛЬСОГРАММА" android:textColor="@color/text_dim" android:textSize="9sp" android:letterSpacing="0.2"/>
+            <TextView android:id="@+id/tvQuality" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="—" android:textColor="@color/text_dim" android:textSize="10sp"/>
+        </LinearLayout>
+
+        <com.cardiohrv.monitor.WaveformView
+            android:id="@+id/waveformView"
+            android:layout_width="match_parent"
+            android:layout_height="120dp"
+            android:background="@color/bg_dark"/>
+    </LinearLayout>
+
+    <!-- PROGRESS -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="20dp" android:paddingBottom="12dp">
+        <ProgressBar android:id="@+id/progressBar"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent" android:layout_height="4dp"
+            android:max="100" android:progress="0"
+            android:progressTint="@color/green_accent"
+            android:progressBackgroundTint="@color/progress_bg"/>
+        <TextView android:id="@+id/tvProgress" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_marginTop="5dp" android:text="Готов к измерению"
+            android:textColor="@color/text_dim" android:textSize="11sp"/>
+    </LinearLayout>
+
+    <!-- HRV METRICS -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="12dp"
+        android:paddingBottom="8dp">
+
+        <include layout="@layout/metric_card" android:id="@+id/cardRmssd"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="4dp"/>
+        <include layout="@layout/metric_card" android:id="@+id/cardSdnn"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="4dp"/>
+        <include layout="@layout/metric_card" android:id="@+id/cardPnn50"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="4dp"/>
+    </LinearLayout>
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="12dp" android:paddingBottom="12dp">
+
+        <include layout="@layout/metric_card" android:id="@+id/cardStress"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="4dp"/>
+        <include layout="@layout/metric_card" android:id="@+id/cardRr"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="4dp"/>
+        <View android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginHorizontal="4dp"/>
+    </LinearLayout>
+
+    <!-- STEPS -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:paddingHorizontal="16dp" android:paddingBottom="8dp">
+
+        <LinearLayout android:id="@+id/step1" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal" android:padding="4dp">
+            <TextView android:layout_width="20dp" android:layout_height="20dp" android:text="1"
+                android:textColor="@color/green_accent" android:textSize="9sp" android:gravity="center"
+                android:background="@drawable/step_circle"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="Разрешить" android:textColor="@color/text_dim"
+                android:textSize="9sp" android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/step2" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal"
+            android:padding="4dp" android:alpha="0.35">
+            <TextView android:layout_width="20dp" android:layout_height="20dp" android:text="2"
+                android:textColor="@color/green_accent" android:textSize="9sp" android:gravity="center"
+                android:background="@drawable/step_circle"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="Палец на камеру" android:textColor="@color/text_dim"
+                android:textSize="9sp" android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/step3" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal"
+            android:padding="4dp" android:alpha="0.35">
+            <TextView android:layout_width="20dp" android:layout_height="20dp" android:text="3"
+                android:textColor="@color/green_accent" android:textSize="9sp" android:gravity="center"
+                android:background="@drawable/step_circle"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="60 секунд" android:textColor="@color/text_dim"
+                android:textSize="9sp" android:gravity="center"/>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/step4" android:layout_width="0dp" android:layout_height="wrap_content"
+            android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal"
+            android:padding="4dp" android:alpha="0.35">
+            <TextView android:layout_width="20dp" android:layout_height="20dp" android:text="4"
+                android:textColor="@color/green_accent" android:textSize="9sp" android:gravity="center"
+                android:background="@drawable/step_circle"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" android:text="Результат" android:textColor="@color/text_dim"
+                android:textSize="9sp" android:gravity="center"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- START BUTTON -->
+    <Button
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginHorizontal="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="▶  Начать измерение"
+        android:textColor="@color/green_accent"
+        android:textSize="13sp"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.1"
+        android:background="@drawable/btn_start"
+        android:stateListAnimator="@null"/>
+
+</LinearLayout>
